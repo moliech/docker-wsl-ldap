@@ -54,6 +54,8 @@ volumes:
 ```
 </details>
 
+---
+
 ## 3. Archivo de Construcción: Dockerfile
 Ubicado en el entorno de la capa lógica (`./web`), este archivo automatiza el aprovisionamiento de las herramientas de red necesarias para compilar la extensión interna de comunicación LDAP en el entorno PHP:
 
@@ -77,6 +79,8 @@ RUN a2enmod rewrite
 ```
 </details>
 
+---
+
 ## 4. Explicación de Redes Docker (Networking)
 Al levantar el entorno, Docker orquesta de forma automatizada una red virtual aislada de tipo `bridge` llamada `walkydog_default`. Los flujos y características de esta red comprenden:
 
@@ -86,6 +90,8 @@ Al levantar el entorno, Docker orquesta de forma automatizada una red virtual ai
 
 3. Mapeo de Direcciones IP: La subred asigna rangos privados virtuales (segmento `172.18.0.0/16`) para el tráfico interno entre la fachada de presentación, la lógica y los datos.
 
+---
+
 ## 5. Ventajas de Docker Frente al Entorno Local (XAMPP / Instalaciones Nativas)
 El despliegue bajo contenedores integrados en WSL2 presenta ventajas críticas de ingeniería de infraestructura respecto a herramientas tradicionales como XAMPP o WampServer:
 
@@ -94,6 +100,8 @@ El despliegue bajo contenedores integrados en WSL2 presenta ventajas críticas d
 * **Mitigación de Conflictos de Puertos y Versiones:** Si el sistema operativo host requiere ejecutar otras instancias de bases de datos o servidores web en los puertos `80` o `389`, XAMPP colapsaría. Docker segmenta y mapea puertos virtuales limpios (`9999` y `8888`), aislando los procesos del software base de la máquina anfitriona.
 
 * **Ciclo de Vida Eficiente:** El aprovisionamiento y destrucción de infraestructuras complejas distribuidas (Proxy + Web server + LDAP) se realiza en segundos con comandos declarativos estándar, evitando dejar residuos de registros o servicios huérfanos corriendo en el trasfondo del sistema operativo Windows.
+
+---
 
 ## 6. Evidencias de Funcionamiento
 ### 1. Estado de los Contenedores Activos
